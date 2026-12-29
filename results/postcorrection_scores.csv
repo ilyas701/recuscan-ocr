@@ -1,0 +1,6 @@
+variante,company,date,address,total,moyenne,moyenne_magasins_connus,moyenne_magasins_nouveaux
+sans correction,0.351,0.785,0.271,0.831,0.559,0.583,0.496
+mots,0.406,0.785,0.239,0.831,0.565,0.605,0.46
+mots + lignes,0.582,0.785,0.422,0.831,0.655,0.728,0.46
+lignes (seuil 90),0.598,0.785,0.454,0.831,0.667,0.731,0.496
+lignes (seuil 95),0.51,0.785,0.367,0.831,0.623,0.673,0.489

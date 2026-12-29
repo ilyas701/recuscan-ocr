@@ -1,0 +1,6 @@
+champ,precision,rappel,f1,similarite
+company,0.322,0.31,0.316,0.8
+date,0.838,0.738,0.785,0.854
+address,0.246,0.23,0.238,0.835
+total,0.592,0.563,0.577,0.789
+moyenne,0.499,0.46,0.479,0.82

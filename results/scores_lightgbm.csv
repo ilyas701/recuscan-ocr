@@ -1,0 +1,7 @@
+modele,ocr_test,company,date,address,total,moyenne
+LightGBM (train Tesseract),gt,0.762,0.992,0.683,0.952,0.847
+LightGBM (train Tesseract),tesseract,0.335,0.785,0.271,0.823,0.553
+LightGBM (train Tesseract + OCR annoté),gt,0.786,0.992,0.683,0.968,0.857
+LightGBM (train Tesseract + OCR annoté),tesseract,0.351,0.785,0.271,0.831,0.559
+Ablation : sans features visuelles,gt,0.778,0.992,0.698,0.96,0.857
+Ablation : sans features visuelles,tesseract,0.327,0.785,0.271,0.806,0.547

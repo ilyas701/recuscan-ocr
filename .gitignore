@@ -1,0 +1,21 @@
+# environnements et dépendances
+.venv/
+venv/
+__pycache__/
+*.pyc
+frontend/node_modules/
+
+# dataset SROIE (images, ~340 Mo) : se télécharge avec scripts/get_data.sh
+data/sroie
+
+# essais intermédiaires
+results/_*/
+data/cache/*_brut_essai/
+_to_delete/
+colab/
+*.zip
+
+# système
+.DS_Store
+Thumbs.db
+.env
