@@ -128,7 +128,8 @@ function FieldRow({ f, value, conf, origin, page, typing, delay }) {
 
 const PHASES = ["Prétraitement", "Deux OCR", "LightGBM", "Fusion"];
 const PHASE_STATE = {
-  pending: ["now", "now", "", ""],
+  pending: ["now", "", "", ""], // le prétraitement dure moins d'une seconde côté serveur
+  reading: ["done", "now", "", ""], // puis les deux OCR, la partie la plus longue
   read: ["done", "now", "", ""],
   choose: ["done", "done", "now", ""],
   write: ["done", "done", "done", "now"],
@@ -147,7 +148,17 @@ function Result({ item, onPlayed, onNew }) {
   const [phase, setPhase] = useState(item.status === "pending" ? "pending" : item.played ? "done" : "read");
   const [page, setPage] = useState(0);
   const [showOcr, setShowOcr] = useState(false);
+  const [preDone, setPreDone] = useState(false);
   const d = item.data;
+
+  // Pendant l'attente, l'interface ne reçoit pas l'avancement du serveur : on suit son ordre réel
+  // (prétraitement, très court, puis les deux OCR) pour ne jamais montrer deux étapes en même temps.
+  useEffect(() => {
+    if (item.status !== "pending") return undefined;
+    setPreDone(false);
+    const t = setTimeout(() => setPreDone(true), 900);
+    return () => clearTimeout(t);
+  }, [item.id, item.status]);
 
   // Ordre d'écriture des champs : chacun commence quand le précédent a fini
   const schedule = useMemo(() => {
@@ -223,7 +234,7 @@ function Result({ item, onPlayed, onNew }) {
 
         <ol className="phases" aria-label="Étapes du traitement">
           {PHASES.map((p, i) => {
-            const s = PHASE_STATE[phase][i];
+            const s = PHASE_STATE[phase === "pending" && preDone ? "reading" : phase][i];
             return (
               <li key={p} className={s}>
                 {s === "done" ? <Tick /> : s === "now" ? <span className="spinner" style={{ width: 12, height: 12 }} /> : null}
