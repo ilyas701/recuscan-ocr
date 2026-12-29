@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { extractFile } from "../api.js";
-import { FIELDS, SAMPLES } from "../constants.js";
+import { FIELDS } from "../constants.js";
 
 // Durées de l'animation de lecture (ms)
 const READ_MS = 1700; // le faisceau passe, les lignes lues s'allument
@@ -275,7 +275,6 @@ export default function Scanner() {
   const [over, setOver] = useState(false);
   const input = useRef(null);
   const current = items.find((i) => i.id === currentId);
-  const busy = items.some((i) => i.status === "pending");
 
   const patch = (id, p) => setItems((prev) => prev.map((x) => (x.id === id ? { ...x, ...p } : x)));
 
@@ -298,11 +297,6 @@ export default function Scanner() {
     }
   };
 
-  const runSample = async (s) => {
-    const blob = await (await fetch(`/samples/${s.file}`)).blob();
-    run([new File([blob], s.file, { type: blob.type })]);
-  };
-
   const pick = () => input.current?.click();
   const dropProps = {
     onDragOver: (e) => { e.preventDefault(); setOver(true); },
@@ -313,15 +307,6 @@ export default function Scanner() {
   const fileInput = (
     <input ref={input} type="file" multiple accept=".jpg,.jpeg,.png,.pdf" hidden
       onChange={(e) => { run([...e.target.files]); e.target.value = ""; }} />
-  );
-
-  const samples = (
-    <div className="samples">
-      <span>Essayer avec un exemple :</span>
-      {SAMPLES.map((s) => (
-        <button key={s.file} className="chip" onClick={() => runSample(s)} disabled={busy}>{s.label}</button>
-      ))}
-    </div>
   );
 
   if (!current) {
@@ -347,7 +332,6 @@ export default function Scanner() {
             Deux OCR lisent la photo, un modèle LightGBM repère l'entreprise, la date, l'adresse et le total,
             puis les valeurs s'affichent, prêtes à exporter en JSON.
           </p>
-          {samples}
         </div>
       </div>
     );
@@ -383,7 +367,6 @@ export default function Scanner() {
           </ul>
         </section>
       )}
-      {samples && items.length === 1 && <div style={{ marginTop: 32 }}>{samples}</div>}
     </div>
   );
 }
