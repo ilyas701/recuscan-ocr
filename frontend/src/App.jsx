@@ -91,7 +91,6 @@ export default function App() {
           </>
         )}
       </main>
-      <footer className="footer">Projet de vision par ordinateur · Sujet 4 : OCR-Based Information Extraction from Images and PDFs · dataset SROIE (ICDAR 2019)</footer>
     </>
   );
 }
